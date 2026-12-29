@@ -1,0 +1,9 @@
+# Copy this file to android/key.properties and fill in your signing credentials.
+# android/key.properties and *.jks files are ignored by Git — never commit real keys or passwords.
+# Alternatively, omit key.properties and pass PICLOUD_KEYSTORE_FILE / PICLOUD_KEY_ALIAS /
+# PICLOUD_STORE_PASSWORD / PICLOUD_KEY_PASSWORD as environment variables.
+
+storeFile=app/pi-cloud-release.jks
+keyAlias=picloud
+storePassword=REPLACE_WITH_STORE_PASSWORD
+keyPassword=REPLACE_WITH_KEY_PASSWORD
