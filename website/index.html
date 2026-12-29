@@ -26,34 +26,35 @@
       }
     })();
   </script>
-  <title>Pi Cloud | 面向自托管场景的开源 Android 服务器运维应用</title>
-  <meta name="description" content="Pi Cloud 是基于 Flutter 与 Riverpod 3 构建的开源 Android 服务器运维应用，集成服务目录、多标签工作台、SSH 终端、SFTP 在线编辑、Docker 与 Systemd 管理、Beszel 实时监控及网络诊断工具箱。">
+  <title>Pi Cloud | 面向自托管场景的开源移动服务器运维应用</title>
+  <meta name="description" content="Pi Cloud 是基于 Flutter 与 Riverpod 3 构建的开源移动服务器运维应用，集成服务目录、多标签工作台、SSH 终端、SFTP 在线编辑、Docker 与 Systemd 管理、Beszel 实时监控及交互式局域网拓扑，现已提供 Android 发行版并附带完整 iOS 移植指南。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Pi Cloud">
-  <meta property="og:description" content="Open-source Android server operations workspace for self-hosted web services, SSH, SFTP, Docker, Systemd, Beszel monitoring, and network diagnostics.">
+  <meta property="og:description" content="Open-source mobile server operations workspace built with Flutter for self-hosted web services, SSH, SFTP, Docker, Systemd, Beszel monitoring, and interactive LAN topology. Android builds available now with a complete iOS porting guide.">
   <meta property="og:url" content="https://ichenpipi.github.io/pi-cloud/">
-  <meta property="og:image" content="https://ichenpipi.github.io/pi-cloud/screenshots/01-services.png">
+  <meta property="og:image" content="https://ichenpipi.github.io/pi-cloud/screenshots/17-lan-topology-dark.png">
   <link rel="canonical" href="https://ichenpipi.github.io/pi-cloud/">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="skipToMain">跳至主要内容</a>
+  <a class="skip-link" href="#main" data-i18n="skipToMain">跳到主要内容</a>
 
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Pi Cloud">
-        <img class="brand-icon" src="assets/icon.svg" alt="" width="34" height="34">
+        <img class="brand-icon" src="assets/icon.svg" alt="" width="30" height="30">
         <span class="brand-name">Pi Cloud</span>
       </a>
 
       <nav class="site-nav" aria-label="主导航" data-i18n-aria="navLabel">
-        <a href="#features" data-i18n="navFeatures">核心能力</a>
+        <a href="#features" data-i18n="navFeatures">主要功能</a>
+        <a href="#topology" data-i18n="navTopology">局域网拓扑</a>
         <a href="#gallery" data-i18n="navGallery">界面预览</a>
-        <a href="#security" data-i18n="navSecurity">安全模型</a>
+        <a href="#security" data-i18n="navSecurity">安全与隐私</a>
         <a href="#build" data-i18n="navBuild">构建与移植</a>
       </nav>
 
@@ -71,19 +72,19 @@
         </fieldset>
 
         <button type="button" class="icon-toggle" id="themeToggle">
-          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
-          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M6.49 17.51l-1.56 1.56M19.07 4.93l-1.56 1.56"/>
           </svg>
-          <span class="sr-only theme-text-to-dark" data-i18n="switchToDark">切换至深色主题</span>
-          <span class="sr-only theme-text-to-light" data-i18n="switchToLight">切换至浅色主题</span>
+          <span class="sr-only theme-text-to-dark" data-i18n="switchToDark">切换到深色主题</span>
+          <span class="sr-only theme-text-to-light" data-i18n="switchToLight">切换到浅色主题</span>
         </button>
 
         <a class="icon-link" href="https://github.com/ichenpipi/pi-cloud" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库" data-i18n-aria="githubAria">
-          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
             <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
           </svg>
         </a>
@@ -95,44 +96,47 @@
     <section class="hero" id="top">
       <div class="hero-backdrop" aria-hidden="true"></div>
       <div class="container hero-content">
-        <h1 class="hero-title" data-i18n="heroTitle">把整套自托管运维装进口袋</h1>
-        <p class="hero-subtitle" data-i18n="heroSubtitle">开源 Android 服务器运维应用，将 Web 服务、多标签工作台、SSH 终端、SFTP、容器管理与 Beszel 实时监控融于一体。</p>
+        <h1 class="hero-title" data-i18n="heroTitle">自托管服务器移动运维工作台</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">集 Web 服务、悬浮工作台、SSH 终端、SFTP、容器服务、Beszel 监控与局域网拓扑于一体。</p>
         <div class="hero-cta-wrap">
-          <a class="primary-cta" href="https://github.com/ichenpipi/pi-cloud" target="_blank" rel="noopener noreferrer">
-            <span data-i18n="heroCta">在 GitHub 查看源码</span>
-            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 10h10M11 6l4 4-4 4"/>
+          <a class="primary-cta" href="https://github.com/ichenpipi/pi-cloud/releases/latest" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="heroCta">下载 v1.0.0 安装包</span>
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 4v9M6.5 9.5L10 13l3.5-3.5M4 16h12"/>
             </svg>
           </a>
         </div>
+        <p class="hero-platform-note"><span data-i18n="heroPlatformPrefix">现已提供 Android 正式版，基于 Flutter 跨平台构建，附带</span><a href="#build" data-i18n="heroPlatformLink">完整 iOS 移植指南</a></p>
 
         <div class="stage-shell">
           <div class="stage-tablist" role="tablist" aria-label="核心场景预览" data-i18n-aria="stageTabsAria" id="stageTablist">
             <button type="button" role="tab" id="tab-services" aria-selected="true" data-scene="services" data-i18n="sceneServices">服务与探测</button>
-            <button type="button" role="tab" id="tab-dock" aria-selected="false" data-scene="dock" data-i18n="sceneDock">悬浮多标签</button>
-            <button type="button" role="tab" id="tab-ssh" aria-selected="false" data-scene="ssh" data-i18n="sceneSsh">SSH 与 SFTP</button>
+            <button type="button" role="tab" id="tab-dock" aria-selected="false" data-scene="dock" data-i18n="sceneDock">悬浮工作台</button>
+            <button type="button" role="tab" id="tab-ssh" aria-selected="false" data-scene="ssh" data-i18n="sceneSsh">SSH 与跳板</button>
+            <button type="button" role="tab" id="tab-sftp" aria-selected="false" data-scene="sftp" data-i18n="sceneSftp">SFTP 与指令</button>
             <button type="button" role="tab" id="tab-ops" aria-selected="false" data-scene="ops" data-i18n="sceneOps">容器与服务</button>
+            <button type="button" role="tab" id="tab-system" aria-selected="false" data-scene="system" data-i18n="sceneSystem">定时与系统</button>
             <button type="button" role="tab" id="tab-monitor" aria-selected="false" data-scene="monitor" data-i18n="sceneMonitor">Beszel 监控</button>
-            <button type="button" role="tab" id="tab-tools" aria-selected="false" data-scene="tools" data-i18n="sceneTools">诊断与备份</button>
+            <button type="button" role="tab" id="tab-topology" aria-selected="false" data-scene="topology" data-i18n="sceneTopology">局域网拓扑</button>
           </div>
 
           <div class="stage-viewport" role="tabpanel" id="stagePanel" aria-labelledby="tab-services" tabindex="0">
             <div class="stage-trio">
               <figure class="device-frame device-side device-left">
                 <button type="button" class="device-trigger" id="stageLeftBtn" aria-label="放大查看左侧截图" data-i18n-aria="zoomLeftShot">
-                  <img id="stageLeftImg" src="screenshots/02-domains.png" alt="域名资产与 RDAP 到期预警界面" width="540" height="1200" fetchpriority="low" loading="lazy">
+                  <img id="stageLeftImg" src="screenshots/02-domains.png" alt="域名资产与 RDAP" width="540" height="1200" fetchpriority="low" loading="lazy">
                 </button>
               </figure>
 
               <figure class="device-frame device-center">
                 <button type="button" class="device-trigger" id="stageCenterBtn" aria-label="放大查看当前场景截图" data-i18n-aria="zoomCenterShot">
-                  <img id="stageCenterImg" src="screenshots/01-services.png" alt="Pi Cloud 服务目录与健康探测界面" width="540" height="1200" fetchpriority="high">
+                  <img id="stageCenterImg" src="screenshots/01-services.png" alt="服务目录与健康探测" width="540" height="1200" fetchpriority="high">
                 </button>
               </figure>
 
               <figure class="device-frame device-side device-right">
                 <button type="button" class="device-trigger" id="stageRightBtn" aria-label="放大查看右侧截图" data-i18n-aria="zoomRightShot">
-                  <img id="stageRightImg" src="screenshots/03-workbench.png" alt="Pi Cloud 多标签内置工作台界面" width="540" height="1200" fetchpriority="low" loading="lazy">
+                  <img id="stageRightImg" src="screenshots/17-lan-topology-dark.png" alt="交互式局域网拓扑" width="540" height="1200" fetchpriority="low" loading="lazy">
                 </button>
               </figure>
             </div>
@@ -162,89 +166,165 @@
     <section class="section features-section" id="features">
       <div class="container">
         <div class="section-intro">
-          <h2 data-i18n="featuresHeading">一个工作区覆盖日常运维全链路</h2>
-          <p data-i18n="featuresLead">围绕真实移动端排查路径打通服务入口、终端连接、远程控制与指标观测，无需在多个应用间反复切换。</p>
+          <h2 data-i18n="featuresHeading">在一个工作区里完成日常运维</h2>
+          <p data-i18n="featuresLead">按手机上的实际排查习惯，把服务入口、SSH 终端、远程主机管理、实时监控和网络诊断连在一起，不用在多个应用之间来回切换。</p>
         </div>
 
         <article class="feature-row">
           <div class="feature-copy">
             <h3 data-i18n="feat1Title">服务目录、域名资产与悬浮工作台</h3>
-            <p data-i18n="feat1Body">按分类整理自建 Web 服务，就地维护 Authelia 门户登录态并并发检查 HTTP 延迟与 TLS 证书到期时间。独立域名视图接入 IANA RDAP 引导查询与 WHOIS 回退，到期不足 14 天高亮提醒。</p>
+            <p data-i18n="feat1Body">按分类管理自建 Web 服务，支持 Authelia 门户登录与会话检查，并发探测 HTTP 延迟和 TLS 证书剩余天数；域名页通过 IANA 官方 RDAP 自动查询到期时间（不可用时回退 WHOIS），不足 14 天自动预警。</p>
             <ul class="feature-list">
-              <li data-i18n="feat1Point1">多标签内置工作台共享登录 Cookie，收起后化为吸边悬浮胶囊，一键切换活跃网页与 SSH 会话。</li>
-              <li data-i18n="feat1Point2">内置广告与追踪屏蔽、自定义 User-Agent、桌面模式、按标签强制深色与 Android 11+ 非对称键盘避让。</li>
-              <li data-i18n="feat1Point3">支持可调保活标签上限，自动按最近使用顺序释放闲置网页内存。</li>
+              <li data-i18n="feat1Point1">多标签内置工作台共享登录 Cookie，收起后变成贴边悬浮胶囊，随时在打开的管理面板和 SSH 会话之间切换。</li>
+              <li data-i18n="feat1Point2">支持按服务指定默认打开方式与桌面模式，工作台内置广告与追踪拦截、自定义 User-Agent 和按标签强制深色。</li>
+              <li data-i18n="feat1Point3">可从已有服务和 SSH 主机一键提取根域名，域名与主机资产直接同步到诊断工具目标选择器，排查时不用反复手输地址。</li>
             </ul>
           </div>
-          <div class="feature-media media-pair">
+          <div class="feature-media media-trio">
             <button type="button" class="shot-button" data-shot="01-services.png">
-              <img src="screenshots/01-services.png" alt="服务目录与健康探测截图" width="540" height="1200" loading="lazy">
+              <img src="screenshots/01-services.png" alt="服务目录与健康探测" width="540" height="1200" loading="lazy">
             </button>
-            <button type="button" class="shot-button shot-offset" data-shot="04-floating-dock-dark.png">
-              <img src="screenshots/04-floating-dock-dark.png" alt="深色模式悬浮活跃项切换截图" width="540" height="1200" loading="lazy">
+            <button type="button" class="shot-button shot-lift" data-shot="04-workbench-menu-dark.png">
+              <img src="screenshots/04-workbench-menu-dark.png" alt="工作台功能菜单" width="540" height="1200" loading="lazy">
+            </button>
+            <button type="button" class="shot-button" data-shot="05-floating-dock-dark.png">
+              <img src="screenshots/05-floating-dock-dark.png" alt="悬浮会话切换" width="540" height="1200" loading="lazy">
             </button>
           </div>
         </article>
 
         <article class="feature-row feature-row-reverse">
           <div class="feature-copy">
-            <h3 data-i18n="feat2Title">原生 SSH 终端、多跳跳板与 SFTP 在线编辑</h3>
-            <p data-i18n="feat2Body">内置纯 Dart SSH 协议栈与原生终端渲染器，支持多会话并发、最多 3 跳 ProxyJump 跳板穿透、TOFU 主机指纹校验与本地端口转发隧道，可选开启 Android 前台保活通知防止系统休眠断连。</p>
+            <h3 data-i18n="feat2Title">原生 SSH 终端、多级跳板、指令模板与 SFTP</h3>
+            <p data-i18n="feat2Body">内置纯 Dart SSH 协议栈与终端渲染器，支持多会话并发、最多 3 级 ProxyJump 跳板、TOFU 主机指纹校验和本地端口转发，并可开启前台保活通知防止切后台断连。</p>
             <ul class="feature-list">
-              <li data-i18n="feat2Point1">提供 5 套终端配色、输出全文搜索、日志导出、常用指令变量模板与增强快捷键条。</li>
-              <li data-i18n="feat2Point2">同通道直连 SFTP 浏览目录、收藏常用路径、执行权限修改与递归清理。</li>
-              <li data-i18n="feat2Point3">支持 512 KB 内 UTF-8 配置文件在线预览、行号编辑、查找替换以及保存前可选生成 .bak 备份。</li>
+              <li data-i18n="feat2Point1">最多 3 级 ProxyJump 跳板链可在 SSH 终端、SFTP、本地端口转发与远程唤醒中继间直接复用，无需逐项重复配置。</li>
+              <li data-i18n="feat2Point2">常用指令库支持带默认值的变量模板，排查时选中模板、填入参数就能执行，搭配快捷按键条和会话日志导出，减少手机端手敲长命令。</li>
+              <li data-i18n="feat2Point3">复用同一 SSH 通道浏览 SFTP 目录书签，可直接在线编辑 512 KB 以内的配置文件，保存前可选自动生成 .bak 备份。</li>
             </ul>
           </div>
-          <div class="feature-media media-pair">
-            <button type="button" class="shot-button" data-shot="05-ssh-terminal-dark.png">
-              <img src="screenshots/05-ssh-terminal-dark.png" alt="原生 SSH 终端与快捷按键条截图" width="540" height="1200" loading="lazy">
+          <div class="feature-media media-quad">
+            <button type="button" class="shot-button" data-shot="06-ssh-hosts-dark.png">
+              <img src="screenshots/06-ssh-hosts-dark.png" alt="SSH 主机与 ProxyJump 跳板" width="540" height="1200" loading="lazy">
             </button>
-            <button type="button" class="shot-button shot-offset" data-shot="06-sftp-editor-dark.png">
-              <img src="screenshots/06-sftp-editor-dark.png" alt="SFTP nginx.conf 在线编辑器截图" width="540" height="1200" loading="lazy">
+            <button type="button" class="shot-button" data-shot="07-ssh-terminal-dark.png">
+              <img src="screenshots/07-ssh-terminal-dark.png" alt="原生 SSH 终端" width="540" height="1200" loading="lazy">
+            </button>
+            <button type="button" class="shot-button" data-shot="08-ssh-snippets-dark.png">
+              <img src="screenshots/08-ssh-snippets-dark.png" alt="常用指令模板" width="540" height="1200" loading="lazy">
+            </button>
+            <button type="button" class="shot-button" data-shot="09-sftp-editor-dark.png">
+              <img src="screenshots/09-sftp-editor-dark.png" alt="SFTP 在线编辑器" width="540" height="1200" loading="lazy">
             </button>
           </div>
         </article>
 
         <article class="feature-row">
           <div class="feature-copy">
-            <h3 data-i18n="feat3Title">免服务端组件远程运维与 Beszel 实时监控</h3>
-            <p data-i18n="feat3Body">复用现有 SSH 通道直接管理远端主机，无需在服务器额外部署代理程序。同时可复用内置浏览器会话订阅 Beszel Hub 实时事件流，在前台秒级刷新资源与上下行网速。</p>
+            <h3 data-i18n="feat3Title">无需装代理：管理容器、服务、定时任务与主机状态</h3>
+            <p data-i18n="feat3Body">直接复用现有 SSH 连接操作远端 Linux 主机，不用在服务器上额外安装代理程序，在手机上就能排查容器、重载服务和查看主机状态。</p>
             <ul class="feature-list">
-              <li data-i18n="feat3Point1">Docker 容器启停、重启、流式日志与一键进入容器终端；支持 Systemd 服务控制与定时任务查看。</li>
-              <li data-i18n="feat3Point2">主机系统概览、磁盘挂载占用、监听端口与进程列表快速排查，并支持直接跳转 SFTP。</li>
-              <li data-i18n="feat3Point3">Beszel 提供 1 分钟实时滑窗与 1 小时至 30 天趋势图、双曲线网络吞吐及单容器资源明细。</li>
+              <li data-i18n="feat3Point1">支持启停与重启 Docker 容器、按关键词过滤实时日志和一键进入容器终端，也可直接管理 Systemd 服务并查看内存占用。</li>
+              <li data-i18n="feat3Point2">集中查看 Systemd Timers 与系统、用户 Crontab 定时任务，清晰显示下次执行倒计时与上次触发记录。</li>
+              <li data-i18n="feat3Point3">主机系统页集中展示发行版、内核、负载、内存与 Swap、磁盘挂载、监听端口和进程列表，点击磁盘分区即可直接打开 SFTP 或扫描大目录。</li>
             </ul>
           </div>
-          <div class="feature-media media-pair">
-            <button type="button" class="shot-button" data-shot="07-remote-docker.png">
-              <img src="screenshots/07-remote-docker.png" alt="Docker 容器远程管理截图" width="540" height="1200" loading="lazy">
+          <div class="feature-media media-quad">
+            <button type="button" class="shot-button" data-shot="10-remote-docker.png">
+              <img src="screenshots/10-remote-docker.png" alt="Docker 容器管理" width="540" height="1200" loading="lazy">
             </button>
-            <button type="button" class="shot-button shot-offset" data-shot="10-monitor-charts-dark.png">
-              <img src="screenshots/10-monitor-charts-dark.png" alt="Beszel 双曲线网络吞吐与容器指标截图" width="540" height="1200" loading="lazy">
+            <button type="button" class="shot-button" data-shot="11-remote-logs-dark.png">
+              <img src="screenshots/11-remote-logs-dark.png" alt="Docker 实时日志" width="540" height="1200" loading="lazy">
+            </button>
+            <button type="button" class="shot-button" data-shot="13-remote-schedules-dark.png">
+              <img src="screenshots/13-remote-schedules-dark.png" alt="Systemd Timers 与 Crontab 定时任务" width="540" height="1200" loading="lazy">
+            </button>
+            <button type="button" class="shot-button" data-shot="14-remote-system.png">
+              <img src="screenshots/14-remote-system.png" alt="主机系统概览与磁盘挂载" width="540" height="1200" loading="lazy">
             </button>
           </div>
         </article>
 
         <article class="feature-row feature-row-reverse">
           <div class="feature-copy">
-            <h3 data-i18n="feat4Title">随身网络诊断工具箱与自定义目标联动</h3>
-            <p data-i18n="feat4Body">将常用网络排错工具装进手机，支持直接点选已登记的域名、服务或 SSH 主机作为测试目标，减少在移动端反复输入地址的麻烦。</p>
+            <h3 data-i18n="feat4Title">Beszel 实时监控：秒级曲线、网络流量与容器指标</h3>
+            <p data-i18n="feat4Body">直接复用内置工作台的登录态订阅 Beszel Hub 实时事件流，在前台每秒刷新服务器 CPU、内存、磁盘与上下行实时网速，切到后台自动暂停连接，节省电量与流量。</p>
             <ul class="feature-list">
-              <li data-i18n="feat4Point1">多解析器 DNS 与 DoH 一致性对比，直观呈现系统 DNS、Cloudflare、Google 等响应延迟与记录差异。</li>
-              <li data-i18n="feat4Point2">覆盖 TCPing 端口连通性、TLS 证书链检查、RDAP 与 WHOIS 查询、局域网拓扑及网段设备扫描。</li>
-              <li data-i18n="feat4Point3">内置 Wake-on-LAN 远程唤醒，支持局域网 UDP 广播、SSH 远程中继转发与唤醒后在线探测。</li>
+              <li data-i18n="feat4Point1">支持切换 1 分钟实时曲线和 1 小时至 30 天历史趋势，也可按需切换 10s / 30s / 60s 轮询或手动刷新。</li>
+              <li data-i18n="feat4Point2">用上下行双曲线展示实时网速与区间流量估算，并按资源占用排序列出各容器的 CPU、内存与网速。</li>
+              <li data-i18n="feat4Point3">每张主机卡片都带有 SSH、SFTP 和容器服务快捷入口，发现异常就能直接跳转处理。</li>
             </ul>
           </div>
           <div class="feature-media media-pair">
-            <button type="button" class="shot-button" data-shot="11-tools-dns-dark.png">
-              <img src="screenshots/11-tools-dns-dark.png" alt="多解析器 DNS 与 DoH 对比截图" width="540" height="1200" loading="lazy">
+            <button type="button" class="shot-button" data-shot="15-monitor-overview.png">
+              <img src="screenshots/15-monitor-overview.png" alt="Beszel 实时监控总览" width="540" height="1200" loading="lazy">
             </button>
-            <button type="button" class="shot-button shot-offset" data-shot="02-domains.png">
-              <img src="screenshots/02-domains.png" alt="域名资产与到期预警截图" width="540" height="1200" loading="lazy">
+            <button type="button" class="shot-button shot-offset" data-shot="16-monitor-charts-dark.png">
+              <img src="screenshots/16-monitor-charts-dark.png" alt="网络流量与容器指标" width="540" height="1200" loading="lazy">
             </button>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="section topology-section" id="topology">
+      <div class="container">
+        <div class="topology-spotlight">
+          <div class="topology-copy">
+            <h2 data-i18n="topoHeading">交互式局域网拓扑与随身网络诊断工具箱</h2>
+            <p data-i18n="topoLead">自动读取本机活跃网卡、默认网关和网段前缀，并发扫描选定的 /24 子网，把局域网内的设备角色与开放端口画成可缩放、可拖动的拓扑图。</p>
+
+            <dl class="topo-specs">
+              <div>
+                <dt data-i18n="topoSpec1Title">自动角色识别与端口直连</dt>
+                <dd data-i18n="topoSpec1Desc">根据探测结果自动识别默认网关、本机设备、虚拟化主机（8006）、NAS 存储（445 / 5001）、SSH 服务器、远程桌面（3389）与 Web 主机；点选任意设备，就能直接从底部栏打开 SSH 或工作台。</dd>
+              </div>
+              <div>
+                <dt data-i18n="topoSpec2Title">全套本地与在线排错工具</dt>
+                <dd data-i18n="topoSpec2Desc">除局域网拓扑外，还集成多解析器 DNS 与 DoH 对比、TCPing 端口延迟测速、TLS 证书链检查、WHOIS 与 RDAP 查询、Wake-on-LAN 远程唤醒以及支持自动带入目标地址的自定义在线工具。</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="topology-hero-media">
+            <button type="button" class="shot-button shot-topology" data-shot="17-lan-topology-dark.png">
+              <img src="screenshots/17-lan-topology-dark.png" alt="交互式局域网拓扑与设备详情" width="540" height="1200" loading="lazy">
+            </button>
+          </div>
+        </div>
+
+        <div class="tools-strip">
+          <figure class="strip-card">
+            <button type="button" class="strip-trigger" data-shot="18-tools-dns-dark.png">
+              <img src="screenshots/18-tools-dns-dark.png" alt="多解析器 DNS 与 DoH 对比" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot18">多解析器 DNS 与 DoH 对比</figcaption>
+          </figure>
+          <figure class="strip-card">
+            <button type="button" class="strip-trigger" data-shot="19-tools-tcping.png">
+              <img src="screenshots/19-tools-tcping.png" alt="TCPing 端口连通与延迟测速" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot19">TCPing 端口延迟测速</figcaption>
+          </figure>
+          <figure class="strip-card">
+            <button type="button" class="strip-trigger" data-shot="20-tools-tls-dark.png">
+              <img src="screenshots/20-tools-tls-dark.png" alt="TLS 证书链与有效期检查" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot20">TLS 证书链检查</figcaption>
+          </figure>
+          <figure class="strip-card">
+            <button type="button" class="strip-trigger" data-shot="21-tools-rdap-dark.png">
+              <img src="screenshots/21-tools-rdap-dark.png" alt="WHOIS 与 RDAP 查询" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot21">WHOIS 与 RDAP 查询</figcaption>
+          </figure>
+          <figure class="strip-card">
+            <button type="button" class="strip-trigger" data-shot="22-tools-wol.png">
+              <img src="screenshots/22-tools-wol.png" alt="Wake-on-LAN 远程唤醒" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot22">远程唤醒（局域网与中继）</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -252,99 +332,128 @@
       <div class="container">
         <div class="gallery-header">
           <div>
-            <h2 data-i18n="galleryHeading">浅色与深色实机界面一览</h2>
-            <p data-i18n="galleryLead">全部画面均采集自脱敏本地模拟环境，点击任意截图即可放大细看排版与交互细节。</p>
+            <h2 data-i18n="galleryHeading">全部实机界面预览</h2>
+            <p class="gallery-lead-line">
+              <span data-i18n="galleryLead">所有截图均使用本地脱敏模拟数据截取，支持按功能模块和浅深色筛选，点击任意画面即可放大查看。</span>
+              <span class="gallery-count" id="galleryCount">当前展示 24 屏</span>
+            </p>
           </div>
+        </div>
+
+        <div class="gallery-toolbar">
+          <fieldset class="filter-group filter-scroll" aria-label="按模块筛选截图" data-i18n-aria="moduleFilterAria">
+            <legend class="sr-only" data-i18n="moduleFilterAria">按模块筛选截图</legend>
+            <label class="filter-option"><input type="radio" name="gallery-module" value="all" checked><span data-i18n="modAll">全部模块</span></label>
+            <label class="filter-option"><input type="radio" name="gallery-module" value="services"><span data-i18n="modServices">服务与工作台</span></label>
+            <label class="filter-option"><input type="radio" name="gallery-module" value="terminal"><span data-i18n="modTerminal">终端与 SFTP</span></label>
+            <label class="filter-option"><input type="radio" name="gallery-module" value="ops"><span data-i18n="modOps">运维与监控</span></label>
+            <label class="filter-option"><input type="radio" name="gallery-module" value="network"><span data-i18n="modNetwork">拓扑、工具与安全</span></label>
+          </fieldset>
 
           <fieldset class="filter-group" aria-label="按主题筛选截图" data-i18n-aria="filterAria">
             <legend class="sr-only" data-i18n="filterAria">按主题筛选截图</legend>
-            <label class="filter-option">
-              <input type="radio" name="gallery-filter" value="all" checked>
-              <span data-i18n="filterAll">全部界面</span>
-            </label>
-            <label class="filter-option">
-              <input type="radio" name="gallery-filter" value="light">
-              <span data-i18n="filterLight">浅色模式</span>
-            </label>
-            <label class="filter-option">
-              <input type="radio" name="gallery-filter" value="dark">
-              <span data-i18n="filterDark">深色模式</span>
-            </label>
+            <label class="filter-option"><input type="radio" name="gallery-theme" value="all" checked><span data-i18n="filterAll">全部主题</span></label>
+            <label class="filter-option"><input type="radio" name="gallery-theme" value="light"><span data-i18n="filterLight">浅色</span></label>
+            <label class="filter-option"><input type="radio" name="gallery-theme" value="dark"><span data-i18n="filterDark">深色</span></label>
           </fieldset>
         </div>
 
         <div class="gallery-grid" id="galleryGrid">
-          <figure class="gallery-item" data-theme="light">
-            <button type="button" class="gallery-trigger" data-shot="01-services.png">
-              <img src="screenshots/01-services.png" alt="服务目录与健康探测" width="540" height="1200" loading="lazy">
-            </button>
+          <figure class="gallery-item" data-module="services" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="01-services.png"><img src="screenshots/01-services.png" alt="服务目录与健康探测" width="540" height="1200" loading="lazy"></button>
             <figcaption data-i18n="shot01">服务目录与健康探测</figcaption>
           </figure>
-          <figure class="gallery-item" data-theme="light">
-            <button type="button" class="gallery-trigger" data-shot="02-domains.png">
-              <img src="screenshots/02-domains.png" alt="域名资产与 RDAP" width="540" height="1200" loading="lazy">
-            </button>
+          <figure class="gallery-item" data-module="services" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="02-domains.png"><img src="screenshots/02-domains.png" alt="域名资产与 RDAP" width="540" height="1200" loading="lazy"></button>
             <figcaption data-i18n="shot02">域名资产与 RDAP</figcaption>
           </figure>
-          <figure class="gallery-item" data-theme="light">
-            <button type="button" class="gallery-trigger" data-shot="03-workbench.png">
-              <img src="screenshots/03-workbench.png" alt="多标签内置工作台" width="540" height="1200" loading="lazy">
-            </button>
+          <figure class="gallery-item" data-module="services" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="03-workbench.png"><img src="screenshots/03-workbench.png" alt="多标签内置工作台" width="540" height="1200" loading="lazy"></button>
             <figcaption data-i18n="shot03">多标签内置工作台</figcaption>
           </figure>
-          <figure class="gallery-item" data-theme="dark">
-            <button type="button" class="gallery-trigger" data-shot="04-floating-dock-dark.png">
-              <img src="screenshots/04-floating-dock-dark.png" alt="悬浮活跃项切换" width="540" height="1200" loading="lazy">
-            </button>
-            <figcaption data-i18n="shot04">悬浮活跃项切换</figcaption>
+          <figure class="gallery-item" data-module="services" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="04-workbench-menu-dark.png"><img src="screenshots/04-workbench-menu-dark.png" alt="工作台功能菜单" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot04">工作台功能菜单</figcaption>
           </figure>
-          <figure class="gallery-item" data-theme="dark">
-            <button type="button" class="gallery-trigger" data-shot="05-ssh-terminal-dark.png">
-              <img src="screenshots/05-ssh-terminal-dark.png" alt="原生 SSH 终端" width="540" height="1200" loading="lazy">
-            </button>
-            <figcaption data-i18n="shot05">原生 SSH 终端</figcaption>
+          <figure class="gallery-item" data-module="services" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="05-floating-dock-dark.png"><img src="screenshots/05-floating-dock-dark.png" alt="悬浮会话切换" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot05">悬浮会话切换</figcaption>
           </figure>
-          <figure class="gallery-item" data-theme="dark">
-            <button type="button" class="gallery-trigger" data-shot="06-sftp-editor-dark.png">
-              <img src="screenshots/06-sftp-editor-dark.png" alt="SFTP 在线编辑器" width="540" height="1200" loading="lazy">
-            </button>
-            <figcaption data-i18n="shot06">SFTP 在线编辑器</figcaption>
+          <figure class="gallery-item" data-module="terminal" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="06-ssh-hosts-dark.png"><img src="screenshots/06-ssh-hosts-dark.png" alt="SSH 主机与 ProxyJump 跳板" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot06">SSH 主机与 ProxyJump 跳板</figcaption>
           </figure>
-          <figure class="gallery-item" data-theme="light">
-            <button type="button" class="gallery-trigger" data-shot="07-remote-docker.png">
-              <img src="screenshots/07-remote-docker.png" alt="Docker 容器管理" width="540" height="1200" loading="lazy">
-            </button>
-            <figcaption data-i18n="shot07">Docker 容器管理</figcaption>
+          <figure class="gallery-item" data-module="terminal" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="07-ssh-terminal-dark.png"><img src="screenshots/07-ssh-terminal-dark.png" alt="原生 SSH 终端" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot07">原生 SSH 终端</figcaption>
           </figure>
-          <figure class="gallery-item" data-theme="light">
-            <button type="button" class="gallery-trigger" data-shot="08-remote-systemd.png">
-              <img src="screenshots/08-remote-systemd.png" alt="Systemd 服务管理" width="540" height="1200" loading="lazy">
-            </button>
-            <figcaption data-i18n="shot08">Systemd 服务管理</figcaption>
+          <figure class="gallery-item" data-module="terminal" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="08-ssh-snippets-dark.png"><img src="screenshots/08-ssh-snippets-dark.png" alt="常用指令模板" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot08">常用指令模板</figcaption>
           </figure>
-          <figure class="gallery-item" data-theme="light">
-            <button type="button" class="gallery-trigger" data-shot="09-monitor-overview.png">
-              <img src="screenshots/09-monitor-overview.png" alt="Beszel 实时监控" width="540" height="1200" loading="lazy">
-            </button>
-            <figcaption data-i18n="shot09">Beszel 实时监控</figcaption>
+          <figure class="gallery-item" data-module="terminal" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="09-sftp-editor-dark.png"><img src="screenshots/09-sftp-editor-dark.png" alt="SFTP 在线编辑器" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot09">SFTP 在线编辑器</figcaption>
           </figure>
-          <figure class="gallery-item" data-theme="dark">
-            <button type="button" class="gallery-trigger" data-shot="10-monitor-charts-dark.png">
-              <img src="screenshots/10-monitor-charts-dark.png" alt="双曲线流量与容器指标" width="540" height="1200" loading="lazy">
-            </button>
-            <figcaption data-i18n="shot10">双曲线流量与容器指标</figcaption>
+          <figure class="gallery-item" data-module="ops" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="10-remote-docker.png"><img src="screenshots/10-remote-docker.png" alt="Docker 容器管理" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot10">Docker 容器管理</figcaption>
           </figure>
-          <figure class="gallery-item" data-theme="dark">
-            <button type="button" class="gallery-trigger" data-shot="11-tools-dns-dark.png">
-              <img src="screenshots/11-tools-dns-dark.png" alt="多解析器 DNS 与 DoH 对比" width="540" height="1200" loading="lazy">
-            </button>
-            <figcaption data-i18n="shot11">多解析器 DNS 与 DoH 对比</figcaption>
+          <figure class="gallery-item" data-module="ops" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="11-remote-logs-dark.png"><img src="screenshots/11-remote-logs-dark.png" alt="Docker 实时日志" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot11">Docker 实时日志</figcaption>
           </figure>
-          <figure class="gallery-item" data-theme="dark">
-            <button type="button" class="gallery-trigger" data-shot="12-settings-backup-dark.png">
-              <img src="screenshots/12-settings-backup-dark.png" alt="深色主题与加密备份" width="540" height="1200" loading="lazy">
-            </button>
-            <figcaption data-i18n="shot12">深色主题与加密备份</figcaption>
+          <figure class="gallery-item" data-module="ops" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="12-remote-systemd.png"><img src="screenshots/12-remote-systemd.png" alt="Systemd 服务管理" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot12">Systemd 服务管理</figcaption>
+          </figure>
+          <figure class="gallery-item" data-module="ops" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="13-remote-schedules-dark.png"><img src="screenshots/13-remote-schedules-dark.png" alt="Systemd Timers 与 Crontab 定时任务" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot13">Timers 与 Crontab 定时任务</figcaption>
+          </figure>
+          <figure class="gallery-item" data-module="ops" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="14-remote-system.png"><img src="screenshots/14-remote-system.png" alt="主机系统概览与磁盘挂载" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot14">主机系统概览与磁盘挂载</figcaption>
+          </figure>
+          <figure class="gallery-item" data-module="ops" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="15-monitor-overview.png"><img src="screenshots/15-monitor-overview.png" alt="Beszel 实时监控总览" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot15">Beszel 实时监控总览</figcaption>
+          </figure>
+          <figure class="gallery-item" data-module="ops" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="16-monitor-charts-dark.png"><img src="screenshots/16-monitor-charts-dark.png" alt="网络流量与容器指标" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot16">网络流量与容器指标</figcaption>
+          </figure>
+          <figure class="gallery-item" data-module="network" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="17-lan-topology-dark.png"><img src="screenshots/17-lan-topology-dark.png" alt="交互式局域网拓扑" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot17">交互式局域网拓扑</figcaption>
+          </figure>
+          <figure class="gallery-item" data-module="network" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="18-tools-dns-dark.png"><img src="screenshots/18-tools-dns-dark.png" alt="多解析器 DNS 与 DoH 对比" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot18">多解析器 DNS 与 DoH 对比</figcaption>
+          </figure>
+          <figure class="gallery-item" data-module="network" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="19-tools-tcping.png"><img src="screenshots/19-tools-tcping.png" alt="TCPing 端口延迟测速" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot19">TCPing 端口延迟测速</figcaption>
+          </figure>
+          <figure class="gallery-item" data-module="network" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="20-tools-tls-dark.png"><img src="screenshots/20-tools-tls-dark.png" alt="TLS 证书链检查" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot20">TLS 证书链检查</figcaption>
+          </figure>
+          <figure class="gallery-item" data-module="network" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="21-tools-rdap-dark.png"><img src="screenshots/21-tools-rdap-dark.png" alt="WHOIS 与 RDAP 查询" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot21">WHOIS 与 RDAP 查询</figcaption>
+          </figure>
+          <figure class="gallery-item" data-module="network" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="22-tools-wol.png"><img src="screenshots/22-tools-wol.png" alt="远程唤醒（局域网与中继）" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot22">远程唤醒（局域网与中继）</figcaption>
+          </figure>
+          <figure class="gallery-item" data-module="network" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="23-settings-theme.png"><img src="screenshots/23-settings-theme.png" alt="8 色主题与安全隐私设置" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot23">8 色主题与安全隐私设置</figcaption>
+          </figure>
+          <figure class="gallery-item" data-module="network" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="24-settings-backup-dark.png"><img src="screenshots/24-settings-backup-dark.png" alt="深色主题与加密备份" width="540" height="1200" loading="lazy"></button>
+            <figcaption data-i18n="shot24">深色主题与加密备份</figcaption>
           </figure>
         </div>
       </div>
@@ -353,28 +462,31 @@
     <section class="section security-section" id="security">
       <div class="container security-layout">
         <div class="security-copy">
-          <h2 data-i18n="securityHeading">零预置数据，密钥与备份边界清晰可控</h2>
-          <p data-i18n="securityLead">面向自建基础设施设计，所有敏感凭据只留存在你的设备本地，不经任何第三方云端同步中转。</p>
+          <h2 data-i18n="securityHeading">零预置数据，密钥只留在本机</h2>
+          <p data-i18n="securityLead">首次启动不附带任何预设地址或账号，所有密钥与密码只保存在当前设备，不经第三方云端同步。</p>
 
           <dl class="security-points">
             <div class="security-point">
               <dt data-i18n="sec1Title">本地硬件级凭据存储</dt>
-              <dd data-i18n="sec1Desc">SSH 密码、OpenSSH 私钥、私钥口令、认证门户凭据与 SecureON 密码统一交由 Android Keystore 加密保管。</dd>
+              <dd data-i18n="sec1Desc">SSH 密码、OpenSSH 私钥、私钥口令、认证门户凭据与 SecureON 密码统一由 Android Keystore 加密保存。</dd>
             </div>
             <div class="security-point">
               <dt data-i18n="sec2Title">默认不含凭据的跨平台配置包</dt>
-              <dd data-i18n="sec2Desc">统一配置包采用开放的 schemaVersion 1 JSON 格式，默认剥离全部密钥；仅在显式勾选后附加凭据，并支持 PBKDF2-HMAC-SHA256 与 AES-256-GCM 口令加密。</dd>
+              <dd data-i18n="sec2Desc">统一配置包采用开放的 schemaVersion 1 JSON 格式，默认不包含任何密钥；只有手动勾选后才会导出凭据，并支持使用 PBKDF2-HMAC-SHA256 与 AES-256-GCM 加密。</dd>
             </div>
             <div class="security-point">
               <dt data-i18n="sec3Title">应用锁、隐私窗口与日志脱敏</dt>
-              <dd data-i18n="sec3Desc">支持生物识别或系统锁屏验证与 Android FLAG_SECURE 后台防截屏；应用内诊断日志自动抹除 Cookie、Token、密码与 PEM 私钥片段。</dd>
+              <dd data-i18n="sec3Desc">支持生物识别或系统锁屏解锁，并可开启 Android FLAG_SECURE 后台防截屏；应用内诊断日志会自动脱敏 Cookie、Token、密码和 PEM 私钥内容。</dd>
             </div>
           </dl>
         </div>
 
-        <div class="security-visual">
-          <button type="button" class="shot-button shot-single" data-shot="12-settings-backup-dark.png">
-            <img src="screenshots/12-settings-backup-dark.png" alt="设置与可选口令加密备份界面" width="540" height="1200" loading="lazy">
+        <div class="feature-media media-pair security-media">
+          <button type="button" class="shot-button" data-shot="23-settings-theme.png">
+            <img src="screenshots/23-settings-theme.png" alt="8 色主题与安全隐私设置" width="540" height="1200" loading="lazy">
+          </button>
+          <button type="button" class="shot-button shot-offset" data-shot="24-settings-backup-dark.png">
+            <img src="screenshots/24-settings-backup-dark.png" alt="深色主题与加密备份" width="540" height="1200" loading="lazy">
           </button>
         </div>
       </div>
@@ -383,8 +495,8 @@
     <section class="section build-section" id="build">
       <div class="container build-layout">
         <div class="build-copy">
-          <h2 data-i18n="buildHeading">从源码构建、Fork 定制或移植至 iOS</h2>
-          <p data-i18n="buildLead">基于 Flutter 3.50+、Riverpod 3、dartssh2 与 xterm3 构建，支持 Android 7.0 及以上设备。仓库已配备完整二次开发清单与 iOS 移植协议说明。</p>
+          <h2 data-i18n="buildHeading">从源码构建、Fork 定制或移植到 iOS</h2>
+          <p data-i18n="buildLead">核心业务、纯 Dart SSH/SFTP 与终端渲染均基于 Flutter 3.50+ 与 Riverpod 3 跨平台编写。现已提供 Android 7.0+ 正式安装包，仓库也备齐了二次开发清单和 iOS 移植指南，欢迎社区或 AI 编程助手协作补齐 iOS 端。</p>
 
           <div class="resource-links">
             <a class="resource-item" href="https://github.com/ichenpipi/pi-cloud/blob/main/docs/example-profile.json" target="_blank" rel="noopener noreferrer">
@@ -393,11 +505,11 @@
             </a>
             <a class="resource-item" href="https://github.com/ichenpipi/pi-cloud/blob/main/docs/ios-porting-guide.zh-CN.md" target="_blank" rel="noopener noreferrer" id="iosGuideLink">
               <strong data-i18n="resIosTitle">iOS 移植指南与原生通道协议</strong>
-              <span data-i18n="resIosDesc">逐项列出 Info.plist 权限键、6 条 MethodChannel 协议与分阶段验收步骤，方便开发者或 AI 助手适配 iOS。</span>
+              <span data-i18n="resIosDesc">逐项列出 Info.plist 权限键、各条 MethodChannel 协议与分阶段验收步骤，方便开发者或 AI 助手适配 iOS。</span>
             </a>
             <a class="resource-item" href="https://github.com/ichenpipi/pi-cloud/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">
               <strong data-i18n="resContribTitle">贡献指南与安全策略</strong>
-              <span data-i18n="resContribDesc">了解仓库架构约束、本地化生成流程、Fork 改包名步骤与漏洞反馈通道。</span>
+              <span data-i18n="resContribDesc">了解项目架构约定、多语言生成方式、Fork 改包名步骤以及安全漏洞反馈渠道。</span>
             </a>
           </div>
         </div>
@@ -431,6 +543,7 @@ flutter build apk --release</code></pre>
 
       <div class="footer-links">
         <a href="https://github.com/ichenpipi/pi-cloud" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/ichenpipi/pi-cloud/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="footerReleases">下载发行版</a>
         <a href="https://github.com/ichenpipi/pi-cloud/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer" id="readmeFooterLink" data-i18n="footerReadme">项目文档</a>
         <a href="https://github.com/ichenpipi/pi-cloud/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footerSecurity">安全说明</a>
         <a href="https://github.com/ichenpipi/pi-cloud/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" data-i18n="footerChangelog">更新日志</a>
@@ -442,7 +555,10 @@ flutter build apk --release</code></pre>
   <dialog class="lightbox" id="shotLightbox" closedby="any" aria-labelledby="lightboxTitle">
     <div class="lightbox-frame">
       <div class="lightbox-bar">
-        <h3 id="lightboxTitle"></h3>
+        <div class="lightbox-title-group">
+          <h3 id="lightboxTitle"></h3>
+          <span class="lightbox-counter" id="lightboxCounter"></span>
+        </div>
         <div class="lightbox-controls">
           <button type="button" class="lightbox-nav" id="lightboxPrev" aria-label="上一张截图" data-i18n-aria="prevShot">
             <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>

@@ -3,38 +3,40 @@
 English | [简体中文](README.zh-CN.md) | [Website](https://ichenpipi.github.io/pi-cloud/)
 
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
-[![Platform: Android](https://img.shields.io/badge/Platform-Android%207.0%2B-3DDC84.svg)](android/app/build.gradle.kts)
+[![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-0F766E.svg)](https://github.com/ichenpipi/pi-cloud/releases/latest)
 [![Flutter](https://img.shields.io/badge/Flutter-3.50%2B-02569B.svg)](pubspec.yaml)
+[![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84.svg)](https://github.com/ichenpipi/pi-cloud/releases/latest)
+[![iOS: Porting Guide](https://img.shields.io/badge/iOS-Porting%20Guide-475569.svg)](docs/ios-porting-guide.md)
 
-Pi Cloud is an Android server operations app built with Flutter and Riverpod 3 for managing self-hosted web services, SSH hosts, SFTP files, Docker and Systemd workloads, Beszel monitoring, and network diagnostics from one workspace.
+Pi Cloud is a mobile server operations app built with Flutter and Riverpod 3 for managing self-hosted web services, SSH hosts, SFTP files, Docker and Systemd workloads, Beszel monitoring, and network diagnostics from one workspace. Ready-to-install Android builds are published on [GitHub Releases](https://github.com/ichenpipi/pi-cloud/releases/latest), and a complete [iOS porting guide](docs/ios-porting-guide.md) is included for contributors or AI coding agents.
 
 It ships with zero hardcoded domains, IPs, presets, or credentials. Every asset is created locally or imported via a portable JSON profile (`schemaVersion: 1`).
 
 ## Screenshots
 
-All screenshots below use sanitized local mock data across light and dark themes.
+All screenshots below use sanitized local mock data across light and dark themes. Browse all 24 full-resolution screens with module and theme filters on the [Pi Cloud website](https://ichenpipi.github.io/pi-cloud/#gallery).
 
-| Service Catalog & Probes | Domain Registry & RDAP | Built-in Workbench |
+| Service Catalog & Probes | Domain Registry & RDAP | Floating Dock |
 | :---: | :---: | :---: |
-| ![Service Catalog and Probes](docs/screenshots/01-services.png) | ![Domain Registry and RDAP](docs/screenshots/02-domains.png) | ![Built-in Multi-Tab Workbench](docs/screenshots/03-workbench.png) |
-| **Floating Dock** | **Native SSH Terminal** | **SFTP Inline Editor** |
-| ![Floating Dock](docs/screenshots/04-floating-dock-dark.png) | ![Native SSH Terminal](docs/screenshots/05-ssh-terminal-dark.png) | ![SFTP Inline Editor](docs/screenshots/06-sftp-editor-dark.png) |
-| **Docker Remote Ops** | **Systemd Remote Ops** | **Beszel Live Monitor** |
-| ![Docker Remote Ops](docs/screenshots/07-remote-docker.png) | ![Systemd Remote Ops](docs/screenshots/08-remote-systemd.png) | ![Beszel Live Monitor](docs/screenshots/09-monitor-overview.png) |
-| **Network & Container Metrics** | **Multi-Resolver DNS / DoH** | **Dark Theme & Encrypted Backup** |
-| ![Network and Container Metrics](docs/screenshots/10-monitor-charts-dark.png) | ![Multi-Resolver DNS and DoH Comparison](docs/screenshots/11-tools-dns-dark.png) | ![Dark Theme and Encrypted Backup](docs/screenshots/12-settings-backup-dark.png) |
+| ![Service Catalog and Probes](docs/screenshots/01-services.png) | ![Domain Registry and RDAP](docs/screenshots/02-domains.png) | ![Floating Dock](docs/screenshots/05-floating-dock-dark.png) |
+| **Native SSH Terminal** | **Command Snippets** | **SFTP Inline Editor** |
+| ![Native SSH Terminal](docs/screenshots/07-ssh-terminal-dark.png) | ![Parameterized Command Snippets](docs/screenshots/08-ssh-snippets-dark.png) | ![SFTP Inline Editor](docs/screenshots/09-sftp-editor-dark.png) |
+| **Docker Remote Ops** | **System Overview** | **Beszel Live Monitor** |
+| ![Docker Remote Ops](docs/screenshots/10-remote-docker.png) | ![Host System Overview](docs/screenshots/14-remote-system.png) | ![Beszel Live Monitor](docs/screenshots/15-monitor-overview.png) |
+| **Network & Container Metrics** | **Interactive LAN Topology** | **Encrypted Profile Backup** |
+| ![Network and Container Metrics](docs/screenshots/16-monitor-charts-dark.png) | ![Interactive LAN Topology](docs/screenshots/17-lan-topology-dark.png) | ![Encrypted Profile Backup](docs/screenshots/24-settings-backup-dark.png) |
 
 ## Features
 
-- **Service Catalog and Portal Sessions**: Organize web services by category with drag-to-reorder, pinning, search, concurrent HTTP health checks, HTTPS certificate expiration alerts (14-day threshold), per-service open mode (in-app Workbench or external browser), and category-level Authelia login/session management.
-- **Domain Asset Registry**: Track owned domains with registrar, DNS provider, notes, and expiry dates; query and batch-refresh via official IANA RDAP bootstrap with WHOIS fallback; extract apex domains from saved services and SSH hosts; feed saved targets into diagnostic tools.
-- **Floating Multi-Tab Built-In Workbench**: Four-tab bottom navigation (Services, Terminal, Monitor, Settings) paired with a full-screen multi-tab WebView overlay that collapses into a draggable edge-snapping dock. Supports configurable LRU tab keep-alive limits (`4 / 6 / 8 / 12`), shared login cookies, built-in ad and tracker blocking with per-site allowlists, global and per-tab User-Agent presets, desktop mode, per-tab forced dark mode, find-in-page, file upload/download, and Android 11+ asymmetric keyboard insets handling.
-- **Native SSH Terminal, ProxyJump, and Port Forwarding**: Multi-session SSH terminal with up to 3-hop ProxyJump chaining (shared across terminal, SFTP, tunnels, and Wake-on-LAN relays), TOFU host-key verification, Android Keystore storage for passwords and OpenSSH private keys, 5 terminal themes, full-text scrollback search, session log export, template snippets (`{{name:default}}`), enhanced accessory keys, local port forwarding tunnels, and an optional localized Android foreground keep-alive notification.
-- **SFTP Browser and Inline Editor**: Browse directories, save per-host bookmarks, preview and edit UTF-8 text files up to 512 KB (line numbers, find/replace, optional `.bak` backup), run `chmod`, rename, create folders, recursively delete directories, and stream uploads/downloads.
+- **Service Catalog and Portal Sessions**: Organize web services by category with pinning, drag-to-reorder, concurrent HTTP health checks, HTTPS certificate expiration alerts (14-day threshold), per-service open mode (in-app Workbench or external browser) and desktop mode, and category-level Authelia login/session management.
+- **Domain Asset Registry**: Track owned domains with registrar, DNS provider, notes, and expiry dates; query and batch-refresh via official IANA RDAP lookup with WHOIS fallback; extract apex domains from saved services and SSH hosts; feed saved targets into diagnostic tools.
+- **Floating Multi-Tab Built-In Workbench**: Four-tab bottom navigation (Services, Terminal, Monitor, Settings) paired with a full-screen multi-tab WebView overlay that collapses into a draggable edge-snapping dock. Supports shared login cookies, built-in ad and tracker blocking with per-site allowlists, global and per-tab User-Agent presets, desktop mode, and per-tab forced dark mode.
+- **Native SSH Terminal, ProxyJump, and Port Forwarding**: Multi-session SSH terminal with up to 3-hop ProxyJump chaining (shared across terminal, SFTP, tunnels, and Wake-on-LAN relays), TOFU host-key verification, Android Keystore storage for passwords and OpenSSH private keys, session log export, template snippets (`{{name:default}}`), enhanced accessory keys, local port forwarding tunnels, and an optional localized Android foreground keep-alive notification.
+- **SFTP Browser and Inline Editor**: Browse directories, save per-host bookmarks, edit text config files up to 512 KB inline (find/replace and optional `.bak` backup), run `chmod`, recursively delete directories, and stream file transfers.
 - **Agentless Remote Operations**: Manage remote hosts over the existing SSH channel without extra server daemons: Docker container lifecycle, streaming logs, and one-tap `docker exec`; Systemd unit control, unit discovery, and `journalctl` logs; Systemd timers and Crontab schedules; system overview, disk usage, listening ports, and processes.
 - **Real-Time Server Monitoring (Beszel)**: Reuses built-in WebView cookies to subscribe to Beszel Hub `/api/realtime` SSE streams (1-second foreground updates, optional `10s / 30s / 60s` polling or manual mode, automatic pause when off-screen), renders `1m` live and `1h / 12h / 24h / 7d / 30d` trend charts with container metrics, and deep-links directly to SSH, SFTP, container/service panels, and related web services.
-- **Network Diagnostics Toolbox and Redacted Logs**: Searchable, reorderable local and online diagnostic tools (including custom online tools with `{{host}}` / `{{port}}` templates): TCPing, multi-resolver DNS / DoH comparison, TLS certificate inspector, LAN topology view (active interfaces, upstream gateway chain, `/24` host scan), RDAP / WHOIS lookup, Wake-on-LAN (local UDP broadcast, Wi-Fi subnet derivation, SSH relay, post-wake TCP probe), and an in-app redacted diagnostic log viewer.
-- **Localization, Security, and Portable Backups**: Built-in Simplified Chinese and English UI, light/dark/system themes with 8 Material 3 seed colors, reduced-motion toggle, biometric/device app lock, Android `FLAG_SECURE` privacy screen, and default exports to `Download/PiCloud/`.
+- **Network Diagnostics Toolbox and Redacted Logs**: Includes TCPing, multi-resolver DNS / DoH comparison, TLS certificate inspector, LAN topology view (active interfaces, upstream gateway chain, `/24` host scan), RDAP / WHOIS lookup, Wake-on-LAN (local UDP broadcast, Wi-Fi subnet derivation, SSH relay, post-wake TCP probe), custom online tools with `{{host}}` / `{{port}}` templates, and an in-app redacted diagnostic log viewer.
+- **Localization, Security, and Portable Backups**: Built-in Simplified Chinese and English UI with 8 Material 3 seed colors, biometric/device app lock, Android `FLAG_SECURE` privacy screen, and default exports to `Download/PiCloud/`.
 
 ## Tech Stack and Architecture
 
@@ -75,6 +77,16 @@ Pi Cloud starts empty on first launch. You can import or export a platform-neutr
 - See [docs/example-profile.json](docs/example-profile.json) for a complete, sanitized sample covering all modules.
 - **Credentials export is disabled by default**. Only when **Include passwords & private keys** is explicitly enabled, SSH credentials, authentication portal credentials, and Wake-on-LAN SecureON passwords can be exported inside the optional `credentials` block, either encrypted with a user passphrase (`PBKDF2-HMAC-SHA256` with 120,000 iterations + `AES-256-GCM`) or in plaintext.
 - All exported files and downloads are saved to `Download/PiCloud/` by default with an in-app share action.
+
+## Download
+
+Prebuilt signed Android APKs are published on [GitHub Releases](https://github.com/ichenpipi/pi-cloud/releases/latest):
+
+- `pi-cloud-v1.0.0-arm64-v8a.apk`: recommended for modern 64-bit ARM devices (smaller download).
+- `pi-cloud-v1.0.0-universal.apk`: universal package supporting all Android ABIs.
+- `SHA256SUMS.txt`: verify package integrity before installing.
+
+Looking for iOS support? Core business logic, pure-Dart SSH/SFTP, terminal rendering, and diagnostics are cross-platform Flutter; see [docs/ios-porting-guide.md](docs/ios-porting-guide.md) to bring up the native iOS runner.
 
 ## Prerequisites and Building
 
@@ -136,7 +148,7 @@ If you fork Pi Cloud to build a customized or rebranded Android app, update the 
 5. **Release Keystore**:
    - Always generate your own release keystore; never share signing keys across forks.
 6. **Porting to iOS**:
-   - Pi Cloud ships with Android support only. Contributors or AI coding agents targeting iOS can follow [docs/ios-porting-guide.md](docs/ios-porting-guide.md) for the exact `Info.plist` keys, MethodChannel wire contracts, and verification checklist.
+   - Prebuilt binaries currently target Android, while the core Flutter app is cross-platform. Contributors or AI coding agents targeting iOS can follow [docs/ios-porting-guide.md](docs/ios-porting-guide.md) for the exact `Info.plist` keys, MethodChannel wire contracts, and verification checklist.
 
 ## Security
 
