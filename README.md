@@ -10,6 +10,20 @@ Pi Cloud is an Android server operations app built with Flutter and Riverpod 3 f
 
 It ships with zero hardcoded domains, IPs, presets, or credentials. Every asset is created locally or imported via a portable JSON profile (`schemaVersion: 1`).
 
+## Screenshots
+
+All screenshots below use sanitized local mock data across light and dark themes.
+
+| Service Catalog & Probes | Domain Registry & RDAP | Built-in Workbench |
+| :---: | :---: | :---: |
+| ![Service Catalog and Probes](docs/screenshots/01-services.png) | ![Domain Registry and RDAP](docs/screenshots/02-domains.png) | ![Built-in Multi-Tab Workbench](docs/screenshots/03-workbench.png) |
+| **Floating Dock** | **Native SSH Terminal** | **SFTP Inline Editor** |
+| ![Floating Dock](docs/screenshots/04-floating-dock-dark.png) | ![Native SSH Terminal](docs/screenshots/05-ssh-terminal-dark.png) | ![SFTP Inline Editor](docs/screenshots/06-sftp-editor-dark.png) |
+| **Docker Remote Ops** | **Systemd Remote Ops** | **Beszel Live Monitor** |
+| ![Docker Remote Ops](docs/screenshots/07-remote-docker.png) | ![Systemd Remote Ops](docs/screenshots/08-remote-systemd.png) | ![Beszel Live Monitor](docs/screenshots/09-monitor-overview.png) |
+| **Network & Container Metrics** | **Multi-Resolver DNS / DoH** | **Dark Theme & Encrypted Backup** |
+| ![Network and Container Metrics](docs/screenshots/10-monitor-charts-dark.png) | ![Multi-Resolver DNS and DoH Comparison](docs/screenshots/11-tools-dns-dark.png) | ![Dark Theme and Encrypted Backup](docs/screenshots/12-settings-backup-dark.png) |
+
 ## Features
 
 - **Service Catalog and Portal Sessions**: Organize web services by category with drag-to-reorder, pinning, search, concurrent HTTP health checks, HTTPS certificate expiration alerts (14-day threshold), per-service open mode (in-app Workbench or external browser), and category-level Authelia login/session management.
@@ -49,6 +63,7 @@ assets/
 docs/
   example-profile.json  Sanitized schemaVersion 1 sample profile
   ios-porting-guide.md  iOS porting specification and native channel contracts (English / 中文)
+  screenshots/          Sanitized light and dark showcase screenshots
 ```
 
 ## Portable Configuration (`schemaVersion: 1`)

@@ -10,6 +10,20 @@ Pi Cloud 是基于 Flutter 与 Riverpod 3 构建的 Android 服务器运维应�
 
 应用不包含任何预置域名、IP、服务器信息或凭据，首次启动为空状态，所有资产均由用户手动创建或通过统一 JSON 配置包（`schemaVersion: 1`）导入。
 
+## 界面预览
+
+以下界面均基于脱敏本地模拟数据截取，涵盖浅色与深色模式。
+
+| 服务目录与健康探测 | 域名资产与 RDAP | 多标签内置工作台 |
+| :---: | :---: | :---: |
+| ![服务目录与健康探测](docs/screenshots/01-services.png) | ![域名资产与 RDAP](docs/screenshots/02-domains.png) | ![多标签内置工作台](docs/screenshots/03-workbench.png) |
+| **悬浮活跃项切换** | **原生 SSH 终端** | **SFTP 在线编辑器** |
+| ![悬浮活跃项切换](docs/screenshots/04-floating-dock-dark.png) | ![原生 SSH 终端](docs/screenshots/05-ssh-terminal-dark.png) | ![SFTP 在线编辑器](docs/screenshots/06-sftp-editor-dark.png) |
+| **Docker 容器管理** | **Systemd 服务管理** | **Beszel 实时监控** |
+| ![Docker 容器管理](docs/screenshots/07-remote-docker.png) | ![Systemd 服务管理](docs/screenshots/08-remote-systemd.png) | ![Beszel 实时监控](docs/screenshots/09-monitor-overview.png) |
+| **双曲线流量与容器指标** | **多解析器 DNS / DoH 对比** | **深色主题与加密备份** |
+| ![双曲线流量与容器指标](docs/screenshots/10-monitor-charts-dark.png) | ![多解析器 DNS 与 DoH 对比](docs/screenshots/11-tools-dns-dark.png) | ![深色主题与加密备份](docs/screenshots/12-settings-backup-dark.png) |
+
 ## 主要功能
 
 - **服务目录与认证会话管理**：按分类管理常用 Web 服务，支持增删改、长按拖拽排序、折叠、置顶收藏、实时搜索、按分类就地管理认证门户（Authelia）登录态，以及单条服务独立配置打开方式（内置工作台或外部浏览器）与默认桌面模式；支持并发探测 HTTP 状态码、响应耗时与 HTTPS 证书剩余有效期（不足 14 天预警）。
@@ -49,6 +63,7 @@ assets/
 docs/
   example-profile.json     脱敏后的 schemaVersion 1 统一配置示例
   ios-porting-guide.zh-CN.md  iOS 移植指南与原生通道协议说明（含英文版 ios-porting-guide.md）
+  screenshots/             浅色与深色模式脱敏功能截图
 ```
 
 ## 统一配置包（`schemaVersion: 1`）
