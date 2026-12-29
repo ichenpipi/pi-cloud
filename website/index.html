@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("picloud-color-scheme");
+        if (saved === "light" || saved === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+        var accent = localStorage.getItem("picloud-accent");
+        if (accent && /^#[0-9a-fA-F]{6}$/.test(accent)) {
+          document.documentElement.style.setProperty("--seed-light", accent);
+        }
+        var lang = localStorage.getItem("picloud-lang");
+        if (lang === "en" || lang === "zh-CN") {
+          document.documentElement.lang = lang;
+        } else if (navigator.language && !navigator.language.toLowerCase().startsWith("zh")) {
+          document.documentElement.lang = "en";
+        }
+      } catch (_) {
+        // 浏览器禁用本地存储时回退至默认主题与语言
+      }
+    })();
+  </script>
+  <title>Pi Cloud | 面向自托管场景的开源 Android 服务器运维应用</title>
+  <meta name="description" content="Pi Cloud 是基于 Flutter 与 Riverpod 3 构建的开源 Android 服务器运维应用，集成服务目录、多标签工作台、SSH 终端、SFTP 在线编辑、Docker 与 Systemd 管理、Beszel 实时监控及网络诊断工具箱。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pi Cloud">
+  <meta property="og:description" content="Open-source Android server operations workspace for self-hosted web services, SSH, SFTP, Docker, Systemd, Beszel monitoring, and network diagnostics.">
+  <meta property="og:url" content="https://ichenpipi.github.io/pi-cloud/">
+  <meta property="og:image" content="https://ichenpipi.github.io/pi-cloud/screenshots/01-services.png">
+  <link rel="canonical" href="https://ichenpipi.github.io/pi-cloud/">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipToMain">跳至主要内容</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Pi Cloud">
+        <img class="brand-icon" src="assets/icon.svg" alt="" width="34" height="34">
+        <span class="brand-name">Pi Cloud</span>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航" data-i18n-aria="navLabel">
+        <a href="#features" data-i18n="navFeatures">核心能力</a>
+        <a href="#gallery" data-i18n="navGallery">界面预览</a>
+        <a href="#security" data-i18n="navSecurity">安全模型</a>
+        <a href="#build" data-i18n="navBuild">构建与移植</a>
+      </nav>
+
+      <div class="header-actions">
+        <fieldset class="lang-switch" aria-label="语言切换" data-i18n-aria="langLabel">
+          <legend class="sr-only" data-i18n="langLabel">语言切换</legend>
+          <label class="lang-option">
+            <input type="radio" name="site-lang" value="zh-CN" checked>
+            <span>中文</span>
+          </label>
+          <label class="lang-option">
+            <input type="radio" name="site-lang" value="en">
+            <span>EN</span>
+          </label>
+        </fieldset>
+
+        <button type="button" class="icon-toggle" id="themeToggle">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M6.49 17.51l-1.56 1.56M19.07 4.93l-1.56 1.56"/>
+          </svg>
+          <span class="sr-only theme-text-to-dark" data-i18n="switchToDark">切换至深色主题</span>
+          <span class="sr-only theme-text-to-light" data-i18n="switchToLight">切换至浅色主题</span>
+        </button>
+
+        <a class="icon-link" href="https://github.com/ichenpipi/pi-cloud" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库" data-i18n-aria="githubAria">
+          <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="currentColor">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <h1 class="hero-title" data-i18n="heroTitle">把整套自托管运维装进口袋</h1>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">开源 Android 服务器运维应用，将 Web 服务、多标签工作台、SSH 终端、SFTP、容器管理与 Beszel 实时监控融于一体。</p>
+        <div class="hero-cta-wrap">
+          <a class="primary-cta" href="https://github.com/ichenpipi/pi-cloud" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="heroCta">在 GitHub 查看源码</span>
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 10h10M11 6l4 4-4 4"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="stage-shell">
+          <div class="stage-tablist" role="tablist" aria-label="核心场景预览" data-i18n-aria="stageTabsAria" id="stageTablist">
+            <button type="button" role="tab" id="tab-services" aria-selected="true" data-scene="services" data-i18n="sceneServices">服务与探测</button>
+            <button type="button" role="tab" id="tab-dock" aria-selected="false" data-scene="dock" data-i18n="sceneDock">悬浮多标签</button>
+            <button type="button" role="tab" id="tab-ssh" aria-selected="false" data-scene="ssh" data-i18n="sceneSsh">SSH 与 SFTP</button>
+            <button type="button" role="tab" id="tab-ops" aria-selected="false" data-scene="ops" data-i18n="sceneOps">容器与服务</button>
+            <button type="button" role="tab" id="tab-monitor" aria-selected="false" data-scene="monitor" data-i18n="sceneMonitor">Beszel 监控</button>
+            <button type="button" role="tab" id="tab-tools" aria-selected="false" data-scene="tools" data-i18n="sceneTools">诊断与备份</button>
+          </div>
+
+          <div class="stage-viewport" role="tabpanel" id="stagePanel" aria-labelledby="tab-services" tabindex="0">
+            <div class="stage-trio">
+              <figure class="device-frame device-side device-left">
+                <button type="button" class="device-trigger" id="stageLeftBtn" aria-label="放大查看左侧截图" data-i18n-aria="zoomLeftShot">
+                  <img id="stageLeftImg" src="screenshots/02-domains.png" alt="域名资产与 RDAP 到期预警界面" width="540" height="1200" fetchpriority="low" loading="lazy">
+                </button>
+              </figure>
+
+              <figure class="device-frame device-center">
+                <button type="button" class="device-trigger" id="stageCenterBtn" aria-label="放大查看当前场景截图" data-i18n-aria="zoomCenterShot">
+                  <img id="stageCenterImg" src="screenshots/01-services.png" alt="Pi Cloud 服务目录与健康探测界面" width="540" height="1200" fetchpriority="high">
+                </button>
+              </figure>
+
+              <figure class="device-frame device-side device-right">
+                <button type="button" class="device-trigger" id="stageRightBtn" aria-label="放大查看右侧截图" data-i18n-aria="zoomRightShot">
+                  <img id="stageRightImg" src="screenshots/03-workbench.png" alt="Pi Cloud 多标签内置工作台界面" width="540" height="1200" fetchpriority="low" loading="lazy">
+                </button>
+              </figure>
+            </div>
+
+            <div class="stage-caption-row">
+              <p class="stage-caption" id="stageCaption" data-i18n="captionServices">按分类管理自建服务与 Authelia 会话，并发探测 HTTP 响应耗时与 TLS 证书有效期。</p>
+
+              <fieldset class="accent-picker" aria-label="Material 3 主题色实时预览" data-i18n-aria="accentPickerAria">
+                <legend class="accent-legend" data-i18n="accentLegend">应用同款主题色</legend>
+                <div class="swatch-row" id="swatchRow">
+                  <label class="swatch" style="--swatch:#0f766e" data-swatch-zh="青松绿" data-swatch-en="Pine Green" title="青松绿"><input type="radio" name="accent-seed" value="#0f766e" checked><span class="sr-only">青松绿</span></label>
+                  <label class="swatch" style="--swatch:#2563eb" data-swatch-zh="海湾蓝" data-swatch-en="Bay Blue" title="海湾蓝"><input type="radio" name="accent-seed" value="#2563eb"><span class="sr-only">海湾蓝</span></label>
+                  <label class="swatch" style="--swatch:#4f46e5" data-swatch-zh="靛青蓝" data-swatch-en="Indigo Blue" title="靛青蓝"><input type="radio" name="accent-seed" value="#4f46e5"><span class="sr-only">靛青蓝</span></label>
+                  <label class="swatch" style="--swatch:#7c3aed" data-swatch-zh="暮光紫" data-swatch-en="Deep Purple" title="暮光紫"><input type="radio" name="accent-seed" value="#7c3aed"><span class="sr-only">暮光紫</span></label>
+                  <label class="swatch" style="--swatch:#ea580c" data-swatch-zh="珊瑚橙" data-swatch-en="Coral Orange" title="珊瑚橙"><input type="radio" name="accent-seed" value="#ea580c"><span class="sr-only">珊瑚橙</span></label>
+                  <label class="swatch" style="--swatch:#d97706" data-swatch-zh="琥珀金" data-swatch-en="Amber Gold" title="琥珀金"><input type="radio" name="accent-seed" value="#d97706"><span class="sr-only">琥珀金</span></label>
+                  <label class="swatch" style="--swatch:#e11d48" data-swatch-zh="绯莓红" data-swatch-en="Crimson Berry" title="绯莓红"><input type="radio" name="accent-seed" value="#e11d48"><span class="sr-only">绯莓红</span></label>
+                  <label class="swatch" style="--swatch:#475569" data-swatch-zh="岩板灰" data-swatch-en="Slate Gray" title="岩板灰"><input type="radio" name="accent-seed" value="#475569"><span class="sr-only">岩板灰</span></label>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="section-intro">
+          <h2 data-i18n="featuresHeading">一个工作区覆盖日常运维全链路</h2>
+          <p data-i18n="featuresLead">围绕真实移动端排查路径打通服务入口、终端连接、远程控制与指标观测，无需在多个应用间反复切换。</p>
+        </div>
+
+        <article class="feature-row">
+          <div class="feature-copy">
+            <h3 data-i18n="feat1Title">服务目录、域名资产与悬浮工作台</h3>
+            <p data-i18n="feat1Body">按分类整理自建 Web 服务，就地维护 Authelia 门户登录态并并发检查 HTTP 延迟与 TLS 证书到期时间。独立域名视图接入 IANA RDAP 引导查询与 WHOIS 回退，到期不足 14 天高亮提醒。</p>
+            <ul class="feature-list">
+              <li data-i18n="feat1Point1">多标签内置工作台共享登录 Cookie，收起后化为吸边悬浮胶囊，一键切换活跃网页与 SSH 会话。</li>
+              <li data-i18n="feat1Point2">内置广告与追踪屏蔽、自定义 User-Agent、桌面模式、按标签强制深色与 Android 11+ 非对称键盘避让。</li>
+              <li data-i18n="feat1Point3">支持可调保活标签上限，自动按最近使用顺序释放闲置网页内存。</li>
+            </ul>
+          </div>
+          <div class="feature-media media-pair">
+            <button type="button" class="shot-button" data-shot="01-services.png">
+              <img src="screenshots/01-services.png" alt="服务目录与健康探测截图" width="540" height="1200" loading="lazy">
+            </button>
+            <button type="button" class="shot-button shot-offset" data-shot="04-floating-dock-dark.png">
+              <img src="screenshots/04-floating-dock-dark.png" alt="深色模式悬浮活跃项切换截图" width="540" height="1200" loading="lazy">
+            </button>
+          </div>
+        </article>
+
+        <article class="feature-row feature-row-reverse">
+          <div class="feature-copy">
+            <h3 data-i18n="feat2Title">原生 SSH 终端、多跳跳板与 SFTP 在线编辑</h3>
+            <p data-i18n="feat2Body">内置纯 Dart SSH 协议栈与原生终端渲染器，支持多会话并发、最多 3 跳 ProxyJump 跳板穿透、TOFU 主机指纹校验与本地端口转发隧道，可选开启 Android 前台保活通知防止系统休眠断连。</p>
+            <ul class="feature-list">
+              <li data-i18n="feat2Point1">提供 5 套终端配色、输出全文搜索、日志导出、常用指令变量模板与增强快捷键条。</li>
+              <li data-i18n="feat2Point2">同通道直连 SFTP 浏览目录、收藏常用路径、执行权限修改与递归清理。</li>
+              <li data-i18n="feat2Point3">支持 512 KB 内 UTF-8 配置文件在线预览、行号编辑、查找替换以及保存前可选生成 .bak 备份。</li>
+            </ul>
+          </div>
+          <div class="feature-media media-pair">
+            <button type="button" class="shot-button" data-shot="05-ssh-terminal-dark.png">
+              <img src="screenshots/05-ssh-terminal-dark.png" alt="原生 SSH 终端与快捷按键条截图" width="540" height="1200" loading="lazy">
+            </button>
+            <button type="button" class="shot-button shot-offset" data-shot="06-sftp-editor-dark.png">
+              <img src="screenshots/06-sftp-editor-dark.png" alt="SFTP nginx.conf 在线编辑器截图" width="540" height="1200" loading="lazy">
+            </button>
+          </div>
+        </article>
+
+        <article class="feature-row">
+          <div class="feature-copy">
+            <h3 data-i18n="feat3Title">免服务端组件远程运维与 Beszel 实时监控</h3>
+            <p data-i18n="feat3Body">复用现有 SSH 通道直接管理远端主机，无需在服务器额外部署代理程序。同时可复用内置浏览器会话订阅 Beszel Hub 实时事件流，在前台秒级刷新资源与上下行网速。</p>
+            <ul class="feature-list">
+              <li data-i18n="feat3Point1">Docker 容器启停、重启、流式日志与一键进入容器终端；支持 Systemd 服务控制与定时任务查看。</li>
+              <li data-i18n="feat3Point2">主机系统概览、磁盘挂载占用、监听端口与进程列表快速排查，并支持直接跳转 SFTP。</li>
+              <li data-i18n="feat3Point3">Beszel 提供 1 分钟实时滑窗与 1 小时至 30 天趋势图、双曲线网络吞吐及单容器资源明细。</li>
+            </ul>
+          </div>
+          <div class="feature-media media-pair">
+            <button type="button" class="shot-button" data-shot="07-remote-docker.png">
+              <img src="screenshots/07-remote-docker.png" alt="Docker 容器远程管理截图" width="540" height="1200" loading="lazy">
+            </button>
+            <button type="button" class="shot-button shot-offset" data-shot="10-monitor-charts-dark.png">
+              <img src="screenshots/10-monitor-charts-dark.png" alt="Beszel 双曲线网络吞吐与容器指标截图" width="540" height="1200" loading="lazy">
+            </button>
+          </div>
+        </article>
+
+        <article class="feature-row feature-row-reverse">
+          <div class="feature-copy">
+            <h3 data-i18n="feat4Title">随身网络诊断工具箱与自定义目标联动</h3>
+            <p data-i18n="feat4Body">将常用网络排错工具装进手机，支持直接点选已登记的域名、服务或 SSH 主机作为测试目标，减少在移动端反复输入地址的麻烦。</p>
+            <ul class="feature-list">
+              <li data-i18n="feat4Point1">多解析器 DNS 与 DoH 一致性对比，直观呈现系统 DNS、Cloudflare、Google 等响应延迟与记录差异。</li>
+              <li data-i18n="feat4Point2">覆盖 TCPing 端口连通性、TLS 证书链检查、RDAP 与 WHOIS 查询、局域网拓扑及网段设备扫描。</li>
+              <li data-i18n="feat4Point3">内置 Wake-on-LAN 远程唤醒，支持局域网 UDP 广播、SSH 远程中继转发与唤醒后在线探测。</li>
+            </ul>
+          </div>
+          <div class="feature-media media-pair">
+            <button type="button" class="shot-button" data-shot="11-tools-dns-dark.png">
+              <img src="screenshots/11-tools-dns-dark.png" alt="多解析器 DNS 与 DoH 对比截图" width="540" height="1200" loading="lazy">
+            </button>
+            <button type="button" class="shot-button shot-offset" data-shot="02-domains.png">
+              <img src="screenshots/02-domains.png" alt="域名资产与到期预警截图" width="540" height="1200" loading="lazy">
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="gallery-header">
+          <div>
+            <h2 data-i18n="galleryHeading">浅色与深色实机界面一览</h2>
+            <p data-i18n="galleryLead">全部画面均采集自脱敏本地模拟环境，点击任意截图即可放大细看排版与交互细节。</p>
+          </div>
+
+          <fieldset class="filter-group" aria-label="按主题筛选截图" data-i18n-aria="filterAria">
+            <legend class="sr-only" data-i18n="filterAria">按主题筛选截图</legend>
+            <label class="filter-option">
+              <input type="radio" name="gallery-filter" value="all" checked>
+              <span data-i18n="filterAll">全部界面</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="gallery-filter" value="light">
+              <span data-i18n="filterLight">浅色模式</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="gallery-filter" value="dark">
+              <span data-i18n="filterDark">深色模式</span>
+            </label>
+          </fieldset>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <figure class="gallery-item" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="01-services.png">
+              <img src="screenshots/01-services.png" alt="服务目录与健康探测" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot01">服务目录与健康探测</figcaption>
+          </figure>
+          <figure class="gallery-item" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="02-domains.png">
+              <img src="screenshots/02-domains.png" alt="域名资产与 RDAP" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot02">域名资产与 RDAP</figcaption>
+          </figure>
+          <figure class="gallery-item" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="03-workbench.png">
+              <img src="screenshots/03-workbench.png" alt="多标签内置工作台" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot03">多标签内置工作台</figcaption>
+          </figure>
+          <figure class="gallery-item" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="04-floating-dock-dark.png">
+              <img src="screenshots/04-floating-dock-dark.png" alt="悬浮活跃项切换" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot04">悬浮活跃项切换</figcaption>
+          </figure>
+          <figure class="gallery-item" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="05-ssh-terminal-dark.png">
+              <img src="screenshots/05-ssh-terminal-dark.png" alt="原生 SSH 终端" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot05">原生 SSH 终端</figcaption>
+          </figure>
+          <figure class="gallery-item" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="06-sftp-editor-dark.png">
+              <img src="screenshots/06-sftp-editor-dark.png" alt="SFTP 在线编辑器" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot06">SFTP 在线编辑器</figcaption>
+          </figure>
+          <figure class="gallery-item" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="07-remote-docker.png">
+              <img src="screenshots/07-remote-docker.png" alt="Docker 容器管理" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot07">Docker 容器管理</figcaption>
+          </figure>
+          <figure class="gallery-item" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="08-remote-systemd.png">
+              <img src="screenshots/08-remote-systemd.png" alt="Systemd 服务管理" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot08">Systemd 服务管理</figcaption>
+          </figure>
+          <figure class="gallery-item" data-theme="light">
+            <button type="button" class="gallery-trigger" data-shot="09-monitor-overview.png">
+              <img src="screenshots/09-monitor-overview.png" alt="Beszel 实时监控" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot09">Beszel 实时监控</figcaption>
+          </figure>
+          <figure class="gallery-item" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="10-monitor-charts-dark.png">
+              <img src="screenshots/10-monitor-charts-dark.png" alt="双曲线流量与容器指标" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot10">双曲线流量与容器指标</figcaption>
+          </figure>
+          <figure class="gallery-item" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="11-tools-dns-dark.png">
+              <img src="screenshots/11-tools-dns-dark.png" alt="多解析器 DNS 与 DoH 对比" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot11">多解析器 DNS 与 DoH 对比</figcaption>
+          </figure>
+          <figure class="gallery-item" data-theme="dark">
+            <button type="button" class="gallery-trigger" data-shot="12-settings-backup-dark.png">
+              <img src="screenshots/12-settings-backup-dark.png" alt="深色主题与加密备份" width="540" height="1200" loading="lazy">
+            </button>
+            <figcaption data-i18n="shot12">深色主题与加密备份</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section security-section" id="security">
+      <div class="container security-layout">
+        <div class="security-copy">
+          <h2 data-i18n="securityHeading">零预置数据，密钥与备份边界清晰可控</h2>
+          <p data-i18n="securityLead">面向自建基础设施设计，所有敏感凭据只留存在你的设备本地，不经任何第三方云端同步中转。</p>
+
+          <dl class="security-points">
+            <div class="security-point">
+              <dt data-i18n="sec1Title">本地硬件级凭据存储</dt>
+              <dd data-i18n="sec1Desc">SSH 密码、OpenSSH 私钥、私钥口令、认证门户凭据与 SecureON 密码统一交由 Android Keystore 加密保管。</dd>
+            </div>
+            <div class="security-point">
+              <dt data-i18n="sec2Title">默认不含凭据的跨平台配置包</dt>
+              <dd data-i18n="sec2Desc">统一配置包采用开放的 schemaVersion 1 JSON 格式，默认剥离全部密钥；仅在显式勾选后附加凭据，并支持 PBKDF2-HMAC-SHA256 与 AES-256-GCM 口令加密。</dd>
+            </div>
+            <div class="security-point">
+              <dt data-i18n="sec3Title">应用锁、隐私窗口与日志脱敏</dt>
+              <dd data-i18n="sec3Desc">支持生物识别或系统锁屏验证与 Android FLAG_SECURE 后台防截屏；应用内诊断日志自动抹除 Cookie、Token、密码与 PEM 私钥片段。</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="security-visual">
+          <button type="button" class="shot-button shot-single" data-shot="12-settings-backup-dark.png">
+            <img src="screenshots/12-settings-backup-dark.png" alt="设置与可选口令加密备份界面" width="540" height="1200" loading="lazy">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section build-section" id="build">
+      <div class="container build-layout">
+        <div class="build-copy">
+          <h2 data-i18n="buildHeading">从源码构建、Fork 定制或移植至 iOS</h2>
+          <p data-i18n="buildLead">基于 Flutter 3.50+、Riverpod 3、dartssh2 与 xterm3 构建，支持 Android 7.0 及以上设备。仓库已配备完整二次开发清单与 iOS 移植协议说明。</p>
+
+          <div class="resource-links">
+            <a class="resource-item" href="https://github.com/ichenpipi/pi-cloud/blob/main/docs/example-profile.json" target="_blank" rel="noopener noreferrer">
+              <strong data-i18n="resProfileTitle">脱敏统一配置示例</strong>
+              <span data-i18n="resProfileDesc">查看 schemaVersion 1 完整结构，快速导入或生成自己的环境配置。</span>
+            </a>
+            <a class="resource-item" href="https://github.com/ichenpipi/pi-cloud/blob/main/docs/ios-porting-guide.zh-CN.md" target="_blank" rel="noopener noreferrer" id="iosGuideLink">
+              <strong data-i18n="resIosTitle">iOS 移植指南与原生通道协议</strong>
+              <span data-i18n="resIosDesc">逐项列出 Info.plist 权限键、6 条 MethodChannel 协议与分阶段验收步骤，方便开发者或 AI 助手适配 iOS。</span>
+            </a>
+            <a class="resource-item" href="https://github.com/ichenpipi/pi-cloud/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">
+              <strong data-i18n="resContribTitle">贡献指南与安全策略</strong>
+              <span data-i18n="resContribDesc">了解仓库架构约束、本地化生成流程、Fork 改包名步骤与漏洞反馈通道。</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span class="code-panel-title" data-i18n="codeTitle">本地构建与验证命令</span>
+            <button type="button" class="copy-button" id="copyBuildCmd" data-i18n="copyCmd">复制命令</button>
+          </div>
+          <pre class="code-block"><code id="buildCommands">git clone https://github.com/ichenpipi/pi-cloud.git
+cd pi-cloud
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --release</code></pre>
+          <p class="code-footnote" data-i18n="codeNote">未配置正式签名密钥库时，Release 构建会自动回退为本地 debug 签名，可直接编译安装。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="brand-icon" src="assets/icon.svg" alt="" width="28" height="28" loading="lazy">
+        <div>
+          <strong>Pi Cloud</strong>
+          <p data-i18n="footerLicense">基于 GNU AGPL-3.0-or-later 开源，感谢 Flutter、Riverpod、dartssh2、xterm3 与 flutter_inappwebview 社区。</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/ichenpipi/pi-cloud" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/ichenpipi/pi-cloud/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer" id="readmeFooterLink" data-i18n="footerReadme">项目文档</a>
+        <a href="https://github.com/ichenpipi/pi-cloud/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" data-i18n="footerSecurity">安全说明</a>
+        <a href="https://github.com/ichenpipi/pi-cloud/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" data-i18n="footerChangelog">更新日志</a>
+        <a href="https://github.com/ichenpipi/pi-cloud/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">AGPL-3.0</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="shotLightbox" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="lightbox-frame">
+      <div class="lightbox-bar">
+        <h3 id="lightboxTitle"></h3>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-nav" id="lightboxPrev" aria-label="上一张截图" data-i18n-aria="prevShot">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>
+          </button>
+          <button type="button" class="lightbox-nav" id="lightboxNext" aria-label="下一张截图" data-i18n-aria="nextShot">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg>
+          </button>
+          <form method="dialog">
+            <button type="submit" class="lightbox-close" aria-label="关闭预览" data-i18n-aria="closePreview">
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 10M15 5L5 15"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="lightbox-media">
+        <img id="lightboxImg" alt="" width="540" height="1200">
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

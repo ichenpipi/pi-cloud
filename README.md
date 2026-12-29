@@ -1,6 +1,6 @@
 # Pi Cloud
 
-English | [简体中文](README.zh-CN.md)
+English | [简体中文](README.zh-CN.md) | [Website](https://ichenpipi.github.io/pi-cloud/)
 
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Platform: Android](https://img.shields.io/badge/Platform-Android%207.0%2B-3DDC84.svg)](android/app/build.gradle.kts)
@@ -64,6 +64,8 @@ docs/
   example-profile.json  Sanitized schemaVersion 1 sample profile
   ios-porting-guide.md  iOS porting specification and native channel contracts (English / 中文)
   screenshots/          Sanitized light and dark showcase screenshots
+website/
+  index.html            Static bilingual GitHub Pages website (deployed via pages.yml)
 ```
 
 ## Portable Configuration (`schemaVersion: 1`)

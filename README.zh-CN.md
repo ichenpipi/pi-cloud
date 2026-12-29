@@ -1,6 +1,6 @@
 # Pi Cloud
 
-[English](README.md) | 简体中文
+[English](README.md) | 简体中文 | [项目官网](https://ichenpipi.github.io/pi-cloud/)
 
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Platform: Android](https://img.shields.io/badge/Platform-Android%207.0%2B-3DDC84.svg)](android/app/build.gradle.kts)
@@ -64,6 +64,8 @@ docs/
   example-profile.json     脱敏后的 schemaVersion 1 统一配置示例
   ios-porting-guide.zh-CN.md  iOS 移植指南与原生通道协议说明（含英文版 ios-porting-guide.md）
   screenshots/             浅色与深色模式脱敏功能截图
+website/
+  index.html               静态双语 GitHub Pages 官网（由 pages.yml 自动发布）
 ```
 
 ## 统一配置包（`schemaVersion: 1`）
